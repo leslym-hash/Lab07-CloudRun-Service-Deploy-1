@@ -294,9 +294,9 @@ def search_items(source: str, db_path: Optional[str] = None) -> list[dict]:
         # VULNERABLE (CWE-89): user input is interpolated into the SQL text.
         query = (
             f"SELECT {ITEM_COLUMNS} "
-            f"FROM items WHERE source = '{source}' ORDER BY id"
+            "FROM items WHERE source = ? ORDER BY id"
         )
-        rows = _run(conn, query)
+        rows = _run(conn, query, (source,))
         return [_to_item(row) for row in rows]
     finally:
         conn.close()
